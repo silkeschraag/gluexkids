@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { BRAND } from '../../brand';
 import { ExerciseCard } from '../../components/ExerciseCard';
 import { FilterPanel } from '../../components/FilterPanel';
-import { CATEGORIES } from '../../data/categories';
+import { CATEGORY_SECTIONS, getCategory } from '../../data/categories';
 import { EXERCISES } from '../../data/exercises';
 import { countActiveFilters, filterExercises, useFilters } from '../../lib/filters';
 import { colors, font, radius, spacing } from '../../theme';
@@ -24,7 +24,7 @@ export default function HomeScreen() {
           </Text>
           <Text style={styles.slogan}>{BRAND.slogan.split(', ').join(' · ')}</Text>
           <Text style={styles.heroText}>
-            {EXERCISES.length} Übungen für dein Kindertraining: Bewegung, Koordination, Kraft & Mindset.
+            {EXERCISES.length} Übungen für dein Kindertraining: Aufwärmen, Koordination, Kraft, Team & Entspannung.
           </Text>
         </View>
 
@@ -54,27 +54,31 @@ export default function HomeScreen() {
           </View>
         ) : (
           <>
-            <Text style={font.h2}>Rubriken</Text>
-            <View style={styles.grid}>
-              {CATEGORIES.map((category) => {
-                const count = EXERCISES.filter((e) => e.category === category.id).length;
-                return (
-                  <Pressable
-                    key={category.id}
-                    style={({ pressed }) => [
-                      styles.tile,
-                      { backgroundColor: category.color },
-                      pressed && { transform: [{ scale: 0.97 }] },
-                    ]}
-                    onPress={() => router.push({ pathname: '/kategorie/[id]', params: { id: category.id } })}
-                  >
-                    <Text style={styles.tileEmoji}>{category.emoji}</Text>
-                    <Text style={styles.tileTitle}>{category.title}</Text>
-                    <Text style={styles.tileCount}>{count} Übungen</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
+            {CATEGORY_SECTIONS.map((section) => (
+              <View key={section.title} style={styles.section}>
+                <Text style={font.h2}>{section.title}</Text>
+                <View style={styles.grid}>
+                  {section.ids.map(getCategory).map((category) => {
+                    const count = EXERCISES.filter((e) => e.category === category.id).length;
+                    return (
+                      <Pressable
+                        key={category.id}
+                        style={({ pressed }) => [
+                          styles.tile,
+                          { backgroundColor: category.color },
+                          pressed && { transform: [{ scale: 0.97 }] },
+                        ]}
+                        onPress={() => router.push({ pathname: '/kategorie/[id]', params: { id: category.id } })}
+                      >
+                        <Text style={styles.tileEmoji}>{category.emoji}</Text>
+                        <Text style={styles.tileTitle}>{category.title}</Text>
+                        <Text style={styles.tileCount}>{count} Übungen</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            ))}
 
             <View style={styles.tipBox}>
               <Text style={font.h3}>💡 Trainer-Tipp</Text>
@@ -114,6 +118,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
   },
+  section: { gap: spacing.md },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   tile: {
     flexGrow: 1,

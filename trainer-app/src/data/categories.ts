@@ -54,11 +54,31 @@ export const CATEGORIES: Category[] = [
       'Spielerisches Krafttraining mit dem eigenen Körpergewicht: Tiergänge, Stützspiele, Sprünge und Partnerübungen.',
   },
   {
+    id: 'team',
+    title: 'Team',
+    short: 'Team',
+    emoji: '🙌',
+    color: colors.teal,
+    description:
+      'Kooperationsspiele, bei denen die Gruppe nur gemeinsam ans Ziel kommt: Vertrauen, Absprachen und gegenseitige Hilfe.',
+  },
+  {
+    id: 'entspannung',
+    title: 'Entspannung',
+    short: 'Entspannung',
+    emoji: '🧘',
+    color: colors.lavender,
+    description:
+      'Ruhige Einheiten zum Runterkommen: Atemübungen, Fantasiereisen, Kinder-Yoga und Massage – ideal als Abschluss.',
+  },
+  // Später ausbauen – vorerst ausgeblendet.
+  {
     id: 'innere-staerke',
     title: 'Innere Stärke',
     short: 'Innere Stärke',
     emoji: '🦁',
     color: colors.purple,
+    hidden: true,
     description:
       'Mut, Selbstvertrauen und ein starkes Mindset: Spiele rund um eigene Stärken, Fehler als Lernchance und Ruhe im Kopf.',
   },
@@ -67,10 +87,21 @@ export const CATEGORIES: Category[] = [
     title: 'Hilfe holen',
     short: 'Hilfe holen',
     emoji: '🤝',
-    color: colors.teal,
+    color: colors.rose,
+    hidden: true,
     description:
       'Um Hilfe bitten, Hilfe annehmen, „Stopp!“ sagen und Vertrauenspersonen kennen – spielerisch und in Bewegung.',
   },
+];
+
+export const VISIBLE_CATEGORIES = CATEGORIES.filter((c) => !c.hidden);
+
+/** Gliederung der Startseite. */
+export const CATEGORY_SECTIONS: { title: string; ids: CategoryId[] }[] = [
+  { title: 'Aufwärmen', ids: ['aufwaermen'] },
+  { title: 'Koordination', ids: ['hand-auge', 'fuss-auge', 'schnelligkeit', 'gleichgewicht'] },
+  { title: 'Kraft & Team', ids: ['kraft', 'team'] },
+  { title: 'Entspannung', ids: ['entspannung'] },
 ];
 
 export function getCategory(id: CategoryId): Category {

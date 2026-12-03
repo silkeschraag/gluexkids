@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { CATEGORIES } from '../data/categories';
+import { VISIBLE_CATEGORIES } from '../data/categories';
 import { AGE_GROUPS, DIFFICULTY_LABELS, DURATION_BUCKETS, EQUIPMENT, type Difficulty } from '../data/types';
 import { countActiveFilters, toggleIn, useFilters } from '../lib/filters';
 import { colors, font, radius, spacing } from '../theme';
@@ -52,7 +52,7 @@ export function FilterPanel({ hideCategories, color = colors.text }: { hideCateg
         <View style={styles.body}>
           {!hideCategories && (
             <Group title="Rubrik">
-              {CATEGORIES.map((c) => (
+              {VISIBLE_CATEGORIES.map((c) => (
                 <Chip
                   key={c.id}
                   label={`${c.emoji} ${c.short}`}

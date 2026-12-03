@@ -5,6 +5,8 @@ export type CategoryId =
   | 'schnelligkeit'
   | 'gleichgewicht'
   | 'kraft'
+  | 'team'
+  | 'entspannung'
   | 'innere-staerke'
   | 'hilfe-holen';
 
@@ -39,7 +41,8 @@ export type EquipmentId =
   | 'leiter'
   | 'sandsaeckchen'
   | 'seil'
-  | 'musik';
+  | 'musik'
+  | 'decke';
 
 export const EQUIPMENT: { id: EquipmentId; label: string; emoji: string }[] = [
   { id: 'ball', label: 'Ball', emoji: '⚽' },
@@ -57,6 +60,7 @@ export const EQUIPMENT: { id: EquipmentId; label: string; emoji: string }[] = [
   { id: 'sandsaeckchen', label: 'Sandsäckchen', emoji: '🫘' },
   { id: 'seil', label: 'Seil', emoji: '🪢' },
   { id: 'musik', label: 'Musik', emoji: '🎵' },
+  { id: 'decke', label: 'Decke/Plane', emoji: '🧺' },
 ];
 
 export type Category = {
@@ -66,6 +70,8 @@ export type Category = {
   emoji: string;
   color: string;
   description: string;
+  /** Ausgeblendete Rubriken bleiben im Code, erscheinen aber nirgends in der App. */
+  hidden?: boolean;
 };
 
 export type Exercise = {

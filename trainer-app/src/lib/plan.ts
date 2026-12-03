@@ -27,7 +27,9 @@ function forAge(age: AgeGroup | null) {
 }
 
 export function defaultPhase(exercise: Exercise): PlanPhase {
-  return exercise.category === 'aufwaermen' ? 'aufwaermen' : 'hauptteil';
+  if (exercise.category === 'aufwaermen') return 'aufwaermen';
+  if (exercise.category === 'entspannung') return 'abschluss';
+  return 'hauptteil';
 }
 
 /** Übungen zu den Einträgen einer Einheit (unbekannte IDs werden übersprungen). */
@@ -41,14 +43,19 @@ export function resolveItems(items: PlanItem[]) {
 /**
  * Stellt eine Trainingseinheit zusammen: ein Aufwärmspiel, Übungen
  * aus den gewählten Schwerpunkten (abwechselnd) bis die Zielzeit erreicht ist,
- * und ein lockeres Abschlussspiel.
+ * und einen Abschluss: eine Entspannungsübung, wenn Entspannung gewählt ist,
+ * sonst ein lockeres Spiel.
  */
 export function generatePlan(age: AgeGroup | null, totalMinutes: number, focus: FocusCategory[]): PlanItem[] {
   const pool = forAge(age);
   const warmups = shuffle(pool.filter((e) => e.category === 'aufwaermen'));
   const warmup = warmups[0];
-  // Abschluss: ein Spiel, das nicht schon zum Aufwärmen dran war.
-  const finale = warmups.find((e) => e !== warmup) ?? warmup;
+  const calmFinish = focus.includes('entspannung');
+  const mainFocus = focus.filter((f) => f !== 'entspannung');
+  // Abschluss: Entspannung oder ein Spiel, das nicht schon zum Aufwärmen dran war.
+  const finale = calmFinish
+    ? shuffle(pool.filter((e) => e.category === 'entspannung'))[0]
+    : (warmups.find((e) => e !== warmup) ?? warmup);
 
   const items: PlanItem[] = [];
   if (warmup) items.push({ phase: 'aufwaermen', exerciseId: warmup.id });
@@ -56,7 +63,7 @@ export function generatePlan(age: AgeGroup | null, totalMinutes: number, focus: 
   const reserved = (warmup?.duration ?? 0) + (finale?.duration ?? 0);
   let remaining = totalMinutes - reserved;
 
-  const queues = (focus.length ? focus : (['hand-auge', 'fuss-auge', 'schnelligkeit'] as FocusCategory[])).map(
+  const queues = (mainFocus.length ? mainFocus : (['hand-auge', 'fuss-auge', 'schnelligkeit'] as FocusCategory[])).map(
     (category) => shuffle(pool.filter((e) => e.category === category)),
   );
 

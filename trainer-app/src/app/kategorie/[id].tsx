@@ -3,13 +3,13 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { ExerciseCard } from '../../components/ExerciseCard';
 import { FilterPanel } from '../../components/FilterPanel';
-import { CATEGORIES } from '../../data/categories';
+import { VISIBLE_CATEGORIES } from '../../data/categories';
 import { filterExercises, useFilters } from '../../lib/filters';
 import { colors, font, spacing } from '../../theme';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const category = CATEGORIES.find((c) => c.id === id);
+  const category = VISIBLE_CATEGORIES.find((c) => c.id === id);
   const { filters } = useFilters();
 
   if (!category) {

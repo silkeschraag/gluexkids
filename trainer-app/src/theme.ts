@@ -16,6 +16,8 @@ export const colors = {
   red: '#E2401E',
   purple: '#7B4FC9',
   teal: '#12988F',
+  lavender: '#8E74D0',
+  rose: '#C2457A',
   white: '#FFFFFF',
 };
 
