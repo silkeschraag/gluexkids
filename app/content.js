@@ -440,6 +440,78 @@ window.GLUX_CONTENT = {
       tipp: "Macht aus den Übungen eine kleine Morgen- oder Abendroutine: Jeden Tag zieht euer Kind eine Übung – und am Wochenende gibt es Foxys großen Parcours."
     },
     {
+      id: "kleine-momente",
+      typ: "serie",
+      neu: true,
+      titel: "Kleine Momente, große Wirkung",
+      kurz: "Alltagstipps, die das Selbstbewusstsein deines Kindes stärken.",
+      alter: "4–12 Jahre",
+      dauer: "nebenbei im Alltag",
+      thema: "Selbstbewusstsein im Alltag",
+      figur: "pingupik",
+      kurs: "selbstbewusster",
+      intro: [
+        "Selbstbewusstsein entsteht nicht an einem großen Tag, sondern in vielen kleinen Momenten. Diese Tipps lassen sich ganz einfach in euren Familienalltag einbauen – beim Essen, unterwegs oder zwischendurch. Sucht euch einen Tipp aus und probiert ihn eine Woche lang aus."
+      ],
+      uebungen: [
+        {
+          titel: "Kleine Erfolgserlebnisse einbauen",
+          intro: "Erfolgserlebnisse pushen enorm das Selbstvertrauen deines Kindes. Oft wollen wir gleich von 0 auf 100 – aber das funktioniert nicht.",
+          schritte: [
+            "Überlegt euch gemeinsam ein kleines Ziel, das auch wirklich machbar ist.",
+            "Setzt es um.",
+            "Feiert den Erfolg!"
+          ],
+          spiel: {
+            titel: "Das Mutglas",
+            text: "Male jedes Mal einen Stern in deinem Mutglas an, wenn du etwas Mutiges gemacht oder ein Mutziel erreicht hast. Schau regelmäßig zusammen mit deinem Kind das Mutglas an und lobe es, wie oft es schon mutig war. Denkt daran: Auch kleine Ziele und Erfolge zählen!"
+          },
+          datei: "downloads/mutglas.pdf",
+          dateiText: "Mutglas zum Ausdrucken (PDF)",
+          tipp: "Frag dich immer: Was wäre der kleinste nächste Schritt?"
+        },
+        {
+          titel: "Resilienz stärken: Hinfallen gehört dazu",
+          intro: "Nur wer hinfällt, kann auch lernen, aufzustehen. Und nur wer lernt, nach einem Scheitern weiterzumachen, wird auf Dauer resilient.",
+          schritte: [
+            "Nimm deinem Kind nicht alles ab.",
+            "Lass es auch mal bewusst scheitern und begleite es dabei, es noch einmal zu versuchen.",
+            "Leb es vor: Sag auch du manchmal „Oh, das hat jetzt bei mir nicht geklappt“ oder „Das ist heute bei mir schiefgelaufen.“"
+          ]
+        },
+        {
+          titel: "Das Smiley-Essen",
+          intro: "Ein kleines Ritual für den Mittags- oder Abendbrottisch.",
+          material: "ein lachender und ein weinender Smiley",
+          schritte: [
+            "Legt einen lachenden und einen weinenden Smiley auf den Esstisch.",
+            "Dein Kind schnappt sich einen Smiley und erzählt: „Das war heute super!“ oder „Das war heute gar nicht gut.“",
+            "Mach auch du mit. So merkt dein Kind, dass auch Erwachsene mal schlechte Tage haben oder bei ihnen etwas schiefläuft."
+          ]
+        },
+        {
+          titel: "Wahrheit oder Meinung?",
+          intro: "Kinder können oft nicht unterscheiden, ob etwas die Wahrheit ist oder nur eine Meinung, auch wenn wir es kaum glauben. Gerade für jüngere Kinder ist dieses Spiel deshalb Gold wert.",
+          schritte: [
+            "Du sagst einen Satz, zum Beispiel: „Dein T-Shirt ist rot.“ Dein Kind antwortet: „Das ist die Wahrheit!“",
+            "Nächster Satz: „Spaghetti schmecken am besten.“ Dein Kind: „Das ist nur eine Meinung!“",
+            "Spielt das immer wieder zwischendurch."
+          ],
+          warum: "Je öfter ihr das trainiert, desto mehr geht es ins Unterbewusstsein. So kann dein Kind auch Sticheleien und gemeine Worte von anderen besser einordnen, weil es weiß: Das ist nur eine Meinung."
+        },
+        {
+          titel: "Den Blick auf das Positive lenken",
+          intro: "Im Alltag schauen wir oft viel zu sehr auf das Negative. Mit einem kleinen Spiel lernen Kinder, und auch wir Erwachsenen, wieder das Gute zu sehen.",
+          schritte: [
+            "Sag öfter am Tag oder in der Woche einen Satz wie: „Wie blöd, dass es heute regnet.“",
+            "Dein Kind antwortet mit einem positiven Gegensatz, zum Beispiel: „Zum Glück bekommen jetzt die Blumen Wasser!“",
+            "Spielt das ein paar Mal durch und baut es in euren Alltag ein."
+          ]
+        }
+      ],
+      tipp: "Ihr müsst nicht alles auf einmal machen. Ein Tipp, der zu eurem Alltag passt, wirkt mehr als zehn, die ihr nur einmal ausprobiert."
+    },
+    {
       id: "mut-selbstvertrauen",
       typ: "serie",
       titel: "Mut & Selbstvertrauen",
