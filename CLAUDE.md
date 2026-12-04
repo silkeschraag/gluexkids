@@ -24,6 +24,13 @@ Eltern werden geduzt.
   App-Icon: das X mit Sonne aus dem Logo (`app/icons/`).
 
 ## Design
+- **Design-Tokens** (alle Farben, Schriften) stehen gebündelt in `:root` oben in `app/styles.css`.
+- **Neue Aquarell-/Sketchbook-Optik = VORSCHAU, noch nicht aktiv:** `app/theme-aquarell.css`
+  überschreibt nur die Tokens (Papier #F5E5CC / Creme #FFF8E7, Orange #F57C00, Grün #7CB342,
+  Dunkelblau #1E3A8A, Gelb #FFD54F, Anthrazit #2B2B24; Nunito Sans + Caveat als Handschrift).
+  Ansicht über `app/vorschau-aquarell.html`. Aktivieren erst nach Silkes Freigabe
+  (dann theme-aquarell.css in index.html einbinden und Caveat-Schrift laden).
+- Figuren-Bilder bleiben vorerst; Originale aus dem Brand Sheet folgen.
 - Stilvoll, warm, ruhig – nie billig, nie „KI-generiert“, kein 0815-Look, nicht zu bunt.
 - Leinen/Creme als Grund, warmes Dunkelbraun für Text, **ein** Akzent (Terrakotta),
   Salbei nur für „erledigt“. Fraunces für Überschriften, Nunito Sans für Text.

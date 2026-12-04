@@ -1,0 +1,66 @@
+/* ==========================================================================
+   GlüXkids – Theme „Aquarell / Sketchbook“ (VORSCHAU)
+   Überschreibt nur die Design-Tokens aus styles.css (plus wenige Details).
+   Markenquelle: Google-Drive-Ordner „GlüxKids Wissen“ (01_Marke.md).
+   Ruhig: ca. 70 % Papier/Creme, 30 % Farbe.
+   ========================================================================== */
+:root {
+  /* Papier & Flächen */
+  --page-bg:    #F5E5CC;   /* Papier */
+  --linen:      #FFF8E7;   /* Creme – Seitenhintergrund */
+  --cream:      #FFFDF7;   /* Karten */
+  --sand:       #F0DFC2;   /* Linien */
+  --sand-deep:  #E3CCA6;
+
+  /* Text */
+  --ink:        #2B2B24;   /* Anthrazit */
+  --ink-soft:   #4B4B44;
+  --ink-mute:   #6B7280;   /* Grau */
+  --ink-hover:  #182F70;
+
+  /* Akzente */
+  --accent:      #F57C00;  /* Orange – Buttons, Punkte */
+  --accent-deep: #C25F00;  /* Orange für Text (lesbar auf Creme) */
+  --accent-soft: #FBE7D3;  /* Aquarell-Orange #E7A36B, zart */
+  --accent-glow: rgba(245,124,0,.22);
+  --accent-halo: transparent;
+  --sage:        #7CB342;  /* Grün – erledigt */
+  --sage-soft:   #ECF2DF;
+  --sage-ink:    #4E7A22;
+  --honey-soft:  #FFF3CC;  /* Gelb #FFD54F, zart */
+  --honey-ink:   #876300;
+  --night:       #1E3A8A;  /* Dunkelblau – dunkle Flächen */
+  --on-dark-accent: #FFD54F;
+  --shade:       70,52,24;
+
+  /* Schriften: Nunito Sans für alles, Caveat nur als Handschrift-Akzent */
+  --serif: 'Nunito Sans', 'Nunito', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --display-weight: 800;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  --hand-style: normal;
+  --hand-weight: 600;
+  --hand-size: 1.2em;
+
+  /* dezente Papierstruktur */
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; }
+h1 em, h2 em, h3 em { line-height: .9; }
+
+/* dunkle Flächen in Dunkelblau statt Braun */
+.btn-primary, .chip.active, .spotlight, .offer, .leitsatz, .toast { background: var(--night); }
+.btn-primary:hover { background: var(--ink-hover); }
+.dot-btn.active { background: var(--night); }
+
+/* Handschrift-Akzente etwas größer, damit Caveat gut lesbar ist */
+.quote p { font-size: 27px; line-height: 1.2; }
+.signature { font-size: 30px; }
+.letter-gruss { font-size: 24px; }
+.abschluss .stolz { font-size: 26px; }
+.ex-list li { font-size: 22px; }
+.kcard .num { font-size: 20px; }
+.ex-num { color: var(--accent); }
+
+/* keine dekorativen Strahlen/Verläufe */
+.spotlight::after { display: none; }
