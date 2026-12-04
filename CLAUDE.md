@@ -25,17 +25,15 @@ Eltern werden geduzt.
 
 ## Design
 - **Design-Tokens** (alle Farben, Schriften) stehen gebündelt in `:root` oben in `app/styles.css`.
-- **Neue Aquarell-/Sketchbook-Optik = VORSCHAU, noch nicht aktiv:** `app/theme-aquarell.css`
+- **Aquarell-/Sketchbook-Optik ist AKTIV (freigegeben 04.12.2026):** `app/theme-aquarell.css`
   überschreibt nur die Tokens (Papier #F5E5CC / Creme #FFF8E7, Orange #F57C00, Grün #7CB342,
   Dunkelblau #1E3A8A, Gelb #FFD54F, Anthrazit #2B2B24; Nunito Sans + Caveat als Handschrift).
-  Ansicht über `app/vorschau-aquarell.html`. Aktivieren erst nach Silkes Freigabe
-  (dann theme-aquarell.css in index.html einbinden und Caveat-Schrift laden).
+  Eingebunden in `app/index.html` nach `styles.css`.
 - Figuren-Bilder bleiben vorerst; Originale aus dem Brand Sheet folgen.
 - Stilvoll, warm, ruhig – nie billig, nie „KI-generiert“, kein 0815-Look, nicht zu bunt.
-- Aktive App: Leinen/Creme als Grund, warmes Dunkelbraun für Text, **ein** Akzent (Terrakotta),
-  Salbei nur für „erledigt“. **Schriften (seit 04.12.2026): Nunito Sans für alles, Caveat als
+- Ruhig bleiben: ca. 70 % Papier/Creme, 30 % Farbe; Orange für Aktionen, Grün für „erledigt“,
+  Dunkelblau für dunkle Flächen. **Schriften (seit 04.12.2026): Nunito Sans für alles, Caveat als
   Handschrift-Akzent** (hervorgehobene Wörter, Signatur, Zitate). Fraunces wird nicht mehr verwendet.
-  Die Farben der Aquarell-Vorschau sind noch nicht freigegeben.
 - Wärme kommt aus Silkes Aquarell-Illustrationen und Fotos, nicht aus bunten Flächen.
 - Keine Emojis in der Oberfläche.
 
@@ -55,6 +53,8 @@ Eltern werden geduzt.
 - Alle Inhalte in `app/content.js`; Anleitung in `app/README.md`.
 - **E-Mail-Abfrage** beim ersten Öffnen eines Freebies (einmal pro Gerät), Anmeldung an Brevo-Formular
   mit Double-Opt-In. Link in `einstellungen.brevoFormular` (leer = Testmodus, speichert nichts).
-- Website/Hosting: Strato (gluexkids.de); geplant ist die App unter einer eigenen Adresse (z. B. app.gluexkids.de).
+- Website: Strato **Homepage-Baukasten** (gluexkids.de) – dort keine eigenen Dateien möglich. Die App wird
+  extern gehostet (z. B. Netlify) und per Subdomain app.gluexkids.de (DNS bei Strato) erreichbar.
+- Brevo-Konto: „GlüxKids Silke Schraag“ (Free). Listen u. a. „Allemeiner Newsletter“ (id 3).
 - Online-Kurse: „No-Brainer“ für 19 €, zunächst als „Bald verfügbar“ mit Warteliste.
 - Fachlich seriös bleiben: keine übertriebenen Wirkversprechen.

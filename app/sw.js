@@ -1,8 +1,8 @@
 /* GlüXkids Eltern-App — Service Worker (offline nutzbar)
    Bei inhaltlichen Änderungen VERSION hochzählen, damit alle Geräte neu laden. */
-const VERSION = 'gluexkids-v14';
+const VERSION = 'gluexkids-v15';
 const CORE = [
-  './', 'index.html', 'styles.css', 'app.js', 'content.js', 'manifest.webmanifest',
+  './', 'index.html', 'styles.css', 'theme-aquarell.css', 'app.js', 'content.js', 'manifest.webmanifest',
   'img/logo.png', 'img/bande/foxy.webp', 'img/bande/fina.webp', 'img/silke.webp', 'img/mutig.webp',
   'img/finger-affirmationen.webp', 'img/foxy-balance.webp',
   'icons/icon-192.png', 'icons/favicon.png'
