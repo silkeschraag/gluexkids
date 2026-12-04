@@ -21,6 +21,7 @@ und funktioniert auch offline.
 | Titelbild | Bild in `img/` legen, bei `bild:` eintragen |
 | Wochenimpuls | Eintrag in `impulse` – erscheint automatisch ab `datum`, du kannst also vorplanen |
 | Kurs freischalten | `status: "verfuegbar"` und `kaufLink:` (z. B. Digistore24, CopeCart, Stripe) setzen |
+| E-Mail-Abfrage | In `einstellungen` steht `emailAbfrage: true`. Bei `brevoFormular:` den action-Link deines Brevo-Formulars eintragen (Brevo → Formulare → Teilen → HTML-Code → `action="…"`). Leer = Testmodus, es wird nichts gespeichert. |
 | Links | Newsletter, Mail, Impressum usw. oben unter `einstellungen` (**noch prüfen!**) |
 
 Nach größeren Änderungen in `sw.js` die `VERSION` hochzählen (z. B. `gluexkids-v2`),

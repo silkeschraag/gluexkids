@@ -23,7 +23,14 @@ window.GLUX_CONTENT = {
     webseite: "https://gluexkids.de",
     instagram: "https://instagram.com/gluexkids",         // TODO: prüfen
     impressum: "https://gluexkids.de/impressum",
-    datenschutz: "https://gluexkids.de/datenschutz"
+    datenschutz: "https://gluexkids.de/datenschutz",
+
+    /* E-Mail-Abfrage beim ersten Freebie (einmal pro Gerät) */
+    emailAbfrage: true,
+    // Link aus Brevo: Formular → „Teilen“ → HTML-Code → Wert von action="…"
+    // (z. B. "https://xxxx.sibforms.com/serve/MUIF…"). Solange leer: Testmodus,
+    // d. h. die Freebies werden freigeschaltet, aber KEINE Adresse wird gespeichert.
+    brevoFormular: ""
   },
 
   /* ---------------------------------------------------------- Wochenimpulse

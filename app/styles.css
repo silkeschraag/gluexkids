@@ -30,12 +30,12 @@
   --shade:       42,35,28; /* Schattenfarbe (RGB) */
   --paper-texture: none;   /* optionale Papierstruktur */
 
-  --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;  /* Überschriften */
-  --display-weight: 500;
-  --hand: var(--serif);    /* hervorgehobene Wörter (<em>) in Überschriften */
-  --hand-style: italic;
-  --hand-weight: 400;
-  --hand-size: 1em;
+  --serif: 'Nunito Sans', 'Nunito', -apple-system, 'Segoe UI', system-ui, sans-serif;  /* Überschriften */
+  --display-weight: 800;
+  --hand: 'Caveat', 'Segoe Print', cursive;  /* Handschrift-Akzent: hervorgehobene Wörter, Signatur */
+  --hand-style: normal;
+  --hand-weight: 600;
+  --hand-size: 1.2em;
   --sans:  'Nunito Sans', 'Nunito', -apple-system, 'Segoe UI', system-ui, sans-serif;
 
   --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-pill: 999px;
@@ -56,6 +56,8 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 h1, h2, h3 { font-family: var(--serif); font-weight: var(--display-weight); line-height: 1.15; margin: 0;
   letter-spacing: -.01em; font-optical-sizing: auto; }
+h1, h2, h3 { letter-spacing: -.02em; }
+h1 em, h2 em, h3 em { line-height: .9; }
 h1 em, h2 em, h3 em { font-family: var(--hand); font-style: var(--hand-style); font-weight: var(--hand-weight); font-size: var(--hand-size); color: var(--accent-deep); }
 p { margin: 0 0 14px; }
 .svg { width: 1em; height: 1em; flex: none; stroke: currentColor; fill: none;
@@ -448,3 +450,24 @@ main { padding: 8px 20px calc(var(--tabbar-h) + var(--safe-b) + 36px); outline: 
 .sheet li { margin-bottom: 8px; }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Handschrift-Akzente (Caveat) etwas größer, damit sie gut lesbar sind */
+.quote p { font-size: 27px; line-height: 1.2; }
+.signature { font-size: 30px; }
+.letter-gruss { font-size: 24px !important; }
+.abschluss .stolz { font-size: 26px; }
+.ex-list li { font-size: 22px; }
+.kcard .num { font-size: 20px; }
+
+/* E-Mail-Abfrage */
+.gate { padding-top: 6px; }
+.gate-fig { width: 110px; margin: 0 0 12px -6px; }
+.gate-form { display: grid; gap: 14px; margin-top: 18px; padding: 20px; border-radius: var(--r-lg); background: var(--cream); border: 1px solid var(--sand); }
+.gate-form label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.gate-form .opt { font-weight: 400; color: var(--ink-mute); }
+.gate-form input[type=text], .gate-form input[type=email] { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: var(--r-sm);
+  border: 1px solid var(--sand-deep); background: var(--linen); color: var(--ink); }
+.gate-form input:focus { outline: none; border-color: var(--accent); background: #fff; }
+.gate-form .check { grid-template-columns: 22px 1fr; align-items: start; font-weight: 400; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+.gate-form .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+.gate-err { margin: 0; color: #B3261E; font-size: 14px; font-weight: 600; }

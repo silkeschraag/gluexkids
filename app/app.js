@@ -59,7 +59,7 @@
 
   /* ------------------------------------------------- local storage (safe) */
   const KEY = 'gluexkids-app-v1';
-  let store = { done: {}, fav: {}, steps: {}, ex: {}, pos: {}, seenEx: {}, notes: {}, waitlist: {}, seenImpuls: '', installDismissed: false };
+  let store = { unlocked: false, done: {}, fav: {}, steps: {}, ex: {}, pos: {}, seenEx: {}, notes: {}, waitlist: {}, seenImpuls: '', installDismissed: false };
   try { Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* privat-modus o.ä. */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* ignorieren */ } };
 
@@ -265,7 +265,7 @@
         </section>
 
         <section class="quote">
-          <p>„Manchmal ist das Mutigste, Nein zu sagen. Genau das lernen Kinder bei uns – und du kannst sie dabei zu Hause begleiten.“</p>
+          <p>„Manchmal ist das Mutigste, Nein zu sagen. Genau das lernen Kinder bei mir – und du kannst sie dabei zu Hause begleiten.“</p>
           <div class="who"><img src="img/silke.webp" alt="">Silke Schraag · GlüXkids</div>
         </section>
 
@@ -291,6 +291,7 @@
     freebie(params) {
       const f = freebie(params.id);
       if (!f) return notFound();
+      if (C.einstellungen.emailAbfrage && !store.unlocked) return gateView(f);
       if (f.typ === 'serie') return serieView(f);
       if (f.typ === 'challenge') return challengeView(f);
       const t = TYPES[f.typ];
@@ -484,6 +485,51 @@
         <button class="btn btn-ghost btn-block" data-action="share" data-title="${esc(f.titel)}">${icon('share')} Mit anderen Eltern teilen</button>
       </div>
       ${relatedKurs(f)}`;
+  }
+
+  /* E-Mail-Abfrage vor dem ersten Freebie */
+  function gateView(f) {
+    const s = C.einstellungen;
+    return `
+      <section class="gate">
+        <img class="gate-fig" src="img/bande/foxy.webp" alt="">
+        <span class="kicker accent">Gratis für dich</span>
+        <h1 class="page-title">Schön, dass du <em>da bist!</em></h1>
+        <p class="lead">Trag deine E-Mail-Adresse ein – dann sind <strong>alle Freebies</strong> in der App für dich freigeschaltet: „${esc(f.titel)}“ und alle weiteren.</p>
+        <form class="gate-form" data-gate novalidate>
+          <label><span>Vorname <span class="opt">(freiwillig)</span></span><input name="vorname" type="text" autocomplete="given-name"></label>
+          <label>E-Mail-Adresse<input name="email" type="email" autocomplete="email" required></label>
+          <label class="check"><input name="consent" type="checkbox" required>
+            <span>Ja, ich möchte den GlüXkids-Newsletter mit Infos zu Kurs-Starts und Terminen erhalten. Abmeldung jederzeit möglich. Mehr dazu in der <a href="${esc(s.datenschutz)}" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span></label>
+          <p class="gate-err" data-gate-err hidden></p>
+          <button class="btn btn-accent btn-block" type="submit">${icon('gift')} Freebies freischalten</button>
+          <p class="hint" style="text-align:center">Du bekommst gleich eine kurze Mail, in der du deine Anmeldung bestätigst.</p>
+        </form>
+      </section>`;
+  }
+
+  function submitGate(form) {
+    const email = form.email.value.trim();
+    const err = form.querySelector('[data-gate-err]');
+    const fail = (t) => { err.textContent = t; err.hidden = false; };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Bitte gib eine gültige E-Mail-Adresse ein.');
+    if (!form.consent.checked) return fail('Bitte setz das Häkchen, damit wir dir die Freebies freischalten können.');
+    const url = C.einstellungen.brevoFormular;
+    if (url) {
+      /* An das Brevo-Formular senden (unsichtbar, ohne die App zu verlassen) */
+      let frame = document.getElementById('brevo-frame');
+      if (!frame) { frame = document.createElement('iframe'); frame.name = frame.id = 'brevo-frame'; frame.hidden = true; document.body.appendChild(frame); }
+      const out = document.createElement('form');
+      out.method = 'POST'; out.action = url; out.target = 'brevo-frame'; out.hidden = true;
+      const add = (k, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; out.appendChild(i); };
+      add('EMAIL', email); add('VORNAME', form.vorname.value.trim()); add('FIRSTNAME', form.vorname.value.trim());
+      add('OPT_IN', '1'); add('email_address_check', ''); add('locale', 'de');
+      document.body.appendChild(out); out.submit(); setTimeout(() => out.remove(), 2000);
+    } else {
+      console.warn('GlüXkids: brevoFormular ist leer – Testmodus, es wurde keine Adresse gespeichert.');
+    }
+    store.unlocked = true; save(); render(); window.scrollTo(0, 0);
+    toast('Freigeschaltet! Bitte bestätige noch deine Anmeldung in der Mail.');
   }
 
   function challengeView(f) {
@@ -749,6 +795,11 @@
         store.installDismissed = true; save(); render();
         break;
     }
+  });
+
+  view.addEventListener('submit', (e) => {
+    const g = e.target.closest('[data-gate]');
+    if (g) { e.preventDefault(); submitGate(g); }
   });
 
   view.addEventListener('input', (e) => {

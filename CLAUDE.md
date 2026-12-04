@@ -32,8 +32,10 @@ Eltern werden geduzt.
   (dann theme-aquarell.css in index.html einbinden und Caveat-Schrift laden).
 - Figuren-Bilder bleiben vorerst; Originale aus dem Brand Sheet folgen.
 - Stilvoll, warm, ruhig – nie billig, nie „KI-generiert“, kein 0815-Look, nicht zu bunt.
-- Leinen/Creme als Grund, warmes Dunkelbraun für Text, **ein** Akzent (Terrakotta),
-  Salbei nur für „erledigt“. Fraunces für Überschriften, Nunito Sans für Text.
+- Aktive App: Leinen/Creme als Grund, warmes Dunkelbraun für Text, **ein** Akzent (Terrakotta),
+  Salbei nur für „erledigt“. **Schriften (seit 04.12.2026): Nunito Sans für alles, Caveat als
+  Handschrift-Akzent** (hervorgehobene Wörter, Signatur, Zitate). Fraunces wird nicht mehr verwendet.
+  Die Farben der Aquarell-Vorschau sind noch nicht freigegeben.
 - Wärme kommt aus Silkes Aquarell-Illustrationen und Fotos, nicht aus bunten Flächen.
 - Keine Emojis in der Oberfläche.
 
@@ -51,5 +53,8 @@ Eltern werden geduzt.
 - Die Gesprächskarten „Erzähl doch mal“ sind ein **Verkaufsprodukt** – nicht als Freebie-Bild
   verwenden; später mit Link zur Bestellseite.
 - Alle Inhalte in `app/content.js`; Anleitung in `app/README.md`.
+- **E-Mail-Abfrage** beim ersten Öffnen eines Freebies (einmal pro Gerät), Anmeldung an Brevo-Formular
+  mit Double-Opt-In. Link in `einstellungen.brevoFormular` (leer = Testmodus, speichert nichts).
+- Website/Hosting: Strato (gluexkids.de); geplant ist die App unter einer eigenen Adresse (z. B. app.gluexkids.de).
 - Online-Kurse: „No-Brainer“ für 19 €, zunächst als „Bald verfügbar“ mit Warteliste.
 - Fachlich seriös bleiben: keine übertriebenen Wirkversprechen.
