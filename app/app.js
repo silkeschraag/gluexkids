@@ -522,7 +522,7 @@
       const out = document.createElement('form');
       out.method = 'POST'; out.action = url; out.target = 'brevo-frame'; out.hidden = true;
       const add = (k, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; out.appendChild(i); };
-      add('EMAIL', email); add('VORNAME', form.vorname.value.trim()); add('FIRSTNAME', form.vorname.value.trim());
+      add('EMAIL', email); add('VORNAME', form.vorname.value.trim());
       add('OPT_IN', '1'); add('email_address_check', ''); add('locale', 'de');
       document.body.appendChild(out); out.submit(); setTimeout(() => out.remove(), 2000);
     } else {

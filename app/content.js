@@ -30,7 +30,7 @@ window.GLUX_CONTENT = {
     // Link aus Brevo: Formular → „Teilen“ → HTML-Code → Wert von action="…"
     // (z. B. "https://xxxx.sibforms.com/serve/MUIF…"). Solange leer: Testmodus,
     // d. h. die Freebies werden freigeschaltet, aber KEINE Adresse wird gespeichert.
-    brevoFormular: ""
+    brevoFormular: "https://d4d609b0.sibforms.com/serve/MUIFAEwcBXcfkjelG_JhzJ-3fVduWi31BYsJgRzieRvFEcY1Ii9k0si-ConWmB-sR4FYUXjJ9ZDseEf_z-YjrgsCjCkbRIZ_rIsaZ8ByO9qP24NH-0WBUxpNvrPJnXU4NeZXXAySkHGqSe2_Hg7b8Qcwt6nAsmcn8yLcJ-0XVtcG_hFkaE8SKLNsgVmAkjWzHMXv2WXFEiOTv05zog=="  // Brevo-Formular „GlüXkids App“ → Liste „GlüXkids App“
   },
 
   /* ---------------------------------------------------------- Wochenimpulse

@@ -55,6 +55,7 @@ Eltern werden geduzt.
   mit Double-Opt-In. Link in `einstellungen.brevoFormular` (leer = Testmodus, speichert nichts).
 - Website: Strato **Homepage-Baukasten** (gluexkids.de) – dort keine eigenen Dateien möglich. Die App wird
   extern gehostet (z. B. Netlify) und per Subdomain app.gluexkids.de (DNS bei Strato) erreichbar.
-- Brevo-Konto: „GlüxKids Silke Schraag“ (Free). Listen u. a. „Allemeiner Newsletter“ (id 3).
+- Brevo-Konto: „GlüxKids Silke Schraag“ (Free). App-Anmeldungen → Formular „GlüXkids App“ → Liste
+  „GlüXkids App“, Double-Opt-In mit Vorlage „GlüXkids App – Bestätigung“ (Template-ID 6). Kontaktfelder: EMAIL, VORNAME.
 - Online-Kurse: „No-Brainer“ für 19 €, zunächst als „Bald verfügbar“ mit Warteliste.
 - Fachlich seriös bleiben: keine übertriebenen Wirkversprechen.
