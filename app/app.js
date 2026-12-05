@@ -603,7 +603,7 @@
       </div>
 
       ${all ? `<section class="abschluss" id="abschluss">
-        <img src="img/bande/bande-neu.webp" alt="Die GlüXbande">
+        <img src="img/glueckbande.webp" alt="Die GlüXbande">
         <span class="kicker accent">GlüXbande</span>
         <h2>${esc(f.abschluss.titel)}</h2>
         <p>${rich(f.abschluss.text)}</p>

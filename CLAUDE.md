@@ -17,7 +17,7 @@ Eltern werden geduzt.
   auftauchen, aber nicht im Fokus stehen: Foxy (Fuchs), Lio (Löwe), PinguPik (Pinguin),
   Fina (Faultier), Samy (Schildkröte), Taffi (Tiger), Elli (Elefant). Clara (Chamäleon) gibt es nicht mehr.
   Einzelbilder (freigestellt): `app/img/bande/<name>.webp`. Gruppenbild: `app/img/glueckbande.webp`
-  (noch die alte Version mit Clara – wird ersetzt, sobald Silke das neue Gruppenbild schickt).
+  (aktuelles „Glüxbande“-Rundbild von Silke, 05.12.2026, mit allen sieben Tieren).
 - **TaffeTiger®** nur als Werbung/Hinweis bzw. als Silkes Qualifikation erwähnen – nicht
   in Übungsnamen, Figuren, Logo oder Bildsprache der App.
 - Hauptlogo: `app/img/logo.png` (GlüXkids, „Bewegung • Mindset • Stärke“).
