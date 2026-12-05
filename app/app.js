@@ -163,7 +163,7 @@
 
   function impulsFeature(i, isNew) {
     return `<a class="feature" href="#/impuls/${esc(i.id)}">
-      ${i.bild ? `<div class="img" style="background-image:url('${esc(i.bild)}')"></div>` : ''}
+      ${i.bild ? (i.bildGanz ? `<img class="img-full" src="${esc(i.bild)}" alt="">` : `<div class="img" style="background-image:url('${esc(i.bild)}')"></div>`) : ''}
       <div class="body">
         <div class="top"><span class="kicker">Wochenimpuls · ${new Date(i.datum + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'short' })}</span>${isNew ? '<span class="badge-new">Neu</span>' : ''}</div>
         <h3>${esc(i.titel)}</h3>
@@ -343,7 +343,7 @@
       if (!i) return notFound();
       if (latestImpuls() && latestImpuls().id === i.id && store.seenImpuls !== i.id) { store.seenImpuls = i.id; save(); updateTabs(); }
       return `
-        ${i.bild ? `<div class="cover" style="background-image:url('${esc(i.bild)}')"></div>` : ''}
+        ${i.bild ? (i.bildGanz ? `<img class="cover-full" src="${esc(i.bild)}" alt="">` : `<div class="cover" style="background-image:url('${esc(i.bild)}')"></div>`) : ''}
         <section class="d-head">
           <span class="kicker accent">Wochenimpuls · ${fmtDate(i.datum)}</span>
           <h1>${esc(i.titel)}</h1>

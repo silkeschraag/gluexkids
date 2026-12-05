@@ -476,3 +476,4 @@ main { padding: 8px 20px calc(var(--tabbar-h) + var(--safe-b) + 36px); outline: 
 .thema .t-img-full { width: 100%; height: auto; display: block; }
 .cover-full { width: calc(100% + 40px); max-width: none; height: auto; margin: 0 -20px 22px; display: block; }
 .spotlight .badge-new { background: rgba(255,255,255,.14); color: var(--on-dark-accent); margin-left: 6px; }
+.feature .img-full { width: 100%; height: auto; display: block; }

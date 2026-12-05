@@ -67,6 +67,7 @@ window.GLUX_CONTENT = {
       id: "impuls-2026-48",
       datum: "2026-11-23",
       bild: "img/mutig.webp",
+      bildGanz: true,   // Bild mit Text: immer vollständig zeigen
       titel: "Nein sagen ist erlaubt",
       kurz: "Wie Kinder lernen, ihre Grenzen freundlich und klar zu zeigen.",
       farbe: "blue",
