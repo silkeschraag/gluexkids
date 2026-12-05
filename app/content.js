@@ -86,6 +86,7 @@ window.GLUX_CONTENT = {
 
      neu: true   = Etikett „Neu“ und großer Hinweis oben auf der Startseite
      bild:       Titelbild der Kategorie (Datei in img/)
+     bildGanz: true = Bild vollständig zeigen (für Bilder mit Text), statt zuzuschneiden
      figur:      alternativ eine Figur der GlüXbande (foxy, lio, pingupik, fina, samy, elli)
      datei:      optional Druckversion als PDF (Datei in downloads/)
      kurs:       optional id eines passenden Kurses → „Tiefer einsteigen?“ unter der Kategorie
@@ -131,15 +132,15 @@ window.GLUX_CONTENT = {
           { figur: "foxy", name: "Foxy", staerke: "clever sein, schlau reagieren" },
           { figur: "taffi", name: "Taffi", staerke: "Stärke zeigen, aufrecht stehen" },
           { figur: "elli", name: "Elli", staerke: "Gefühle erkennen und benennen" },
-          { figur: "pingupik", name: "PinguPik", staerke: "zusammenhalten, Streit schlichten" },
+          { figur: "pingupik", name: "PinguPik", staerke: "als Team unschlagbar – jeder hat andere Stärken" },
           { figur: "lio", name: "Lio", staerke: "Mut haben, laut und klar sein" },
-          { figur: "samy", name: "Samy", staerke: "die eigene Stärke immer dabei haben" },
+          { figur: "samy", name: "Samy", staerke: "steht für Schutz" },
           { figur: "fina", name: "Fina", staerke: "zur Ruhe kommen und genießen" }
         ],
         danach: [
           "**Als Abkürzung:** „Brauchst du gerade einen Samy-Moment?“ versteht dein Kind sofort – und es klingt nicht nach Kritik.",
           "**Als Erinnerung:** „Kurz den Tigerstand?“ vor dem Kindergarten wirkt besser als „Du schaffst das schon“.",
-          "**Als Erklärung:** Wenn Geschwister streiten, hilft die Frage „Wer wäre hier gerade PinguPik?“ mehr als jede Ermahnung."
+          "**Als Team:** PinguPik hilft dabei zu erkennen, dass man als Team unschlagbar ist. Jeder hat andere Stärken."
         ]
       },
       uebungen: [
@@ -527,6 +528,7 @@ window.GLUX_CONTENT = {
       dauer: "je 2–10 Min.",
       thema: "Selbstvertrauen & Mobbingprävention",
       bild: "img/mutig.webp",
+      bildGanz: true,   // Bild mit Text: immer vollständig zeigen, nicht zuschneiden
       kurs: "mobbing-basiswissen",
       intro: [
         "Selbstvertrauen ist der beste Schutz – auch gegen Ärgern und Mobbing. Kinder, die an sich glauben, treten anders auf: Sie stehen aufrechter, sprechen klarer und trauen sich, Nein zu sagen.",

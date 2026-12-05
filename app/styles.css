@@ -471,3 +471,8 @@ main { padding: 8px 20px calc(var(--tabbar-h) + var(--safe-b) + 36px); outline: 
 .gate-form .check { grid-template-columns: 22px 1fr; align-items: start; font-weight: 400; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
 .gate-form .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
 .gate-err { margin: 0; color: #B3261E; font-size: 14px; font-weight: 600; }
+
+/* Bilder mit Text vollständig zeigen */
+.thema .t-img-full { width: 100%; height: auto; display: block; }
+.cover-full { width: calc(100% + 40px); max-width: none; height: auto; margin: 0 -20px 22px; display: block; }
+.spotlight .badge-new { background: rgba(255,255,255,.14); color: var(--on-dark-accent); margin-left: 6px; }

@@ -136,7 +136,7 @@
     const d = doneKeys(f).length;
     return `<a class="spotlight${f.bild ? ' has-img' : ''}" href="#/freebie/${esc(f.id)}">
       ${f.bild ? `<div class="spot-img" style="background-image:url('${esc(f.bild)}')"></div>` : `<div class="spot-ic">${icon(TYPES[f.typ].icon)}</div>`}
-      <span class="kicker">${ch ? `${f.neu ? 'Neu · ' : ''}${esc(f.kicker || TYPES[f.typ].label)}` : 'Neu · Gratis für dich'}</span>
+      <span class="kicker">${ch ? `Thema · ${esc(TYPES[f.typ].label)}${f.neu && !store.done[f.id] ? ' <span class="badge-new">Neu</span>' : ''}` : 'Neu · Gratis für dich'}</span>
       <h3>${esc(f.titel)}</h3>
       <p>${esc(f.kurz)}</p>
       ${ch && d ? `<p class="spot-prog">${d} von ${f.uebungen.length} Tagen geschafft</p>` : ''}
@@ -149,7 +149,7 @@
     const d = doneKeys(f).length;
     const img = f.figur
       ? `<div class="t-img fig" style="background-image:url('img/bande/${esc(f.figur)}.webp')"></div>`
-      : f.bild ? `<div class="t-img" style="background-image:url('${esc(f.bild)}')"></div>` : '';
+      : f.bild ? (f.bildGanz ? `<img class="t-img-full" src="${esc(f.bild)}" alt="" loading="lazy">` : `<div class="t-img" style="background-image:url('${esc(f.bild)}')"></div>`) : '';
     return `<a class="card thema" href="#/freebie/${esc(f.id)}">
       ${img}
       <div class="body">
@@ -436,7 +436,7 @@
     store.seenEx[f.id] = f.uebungen.map(exKey); save();
     const pad = (i) => String(i + 1).padStart(2, '0');
     return `
-      ${f.bild ? `<div class="cover" style="background-image:url('${esc(f.bild)}')"></div>` : ''}
+      ${f.bild ? (f.bildGanz ? `<img class="cover-full" src="${esc(f.bild)}" alt="">` : `<div class="cover" style="background-image:url('${esc(f.bild)}')"></div>`) : ''}
       <section class="d-head">
         ${f.bild || f.figur ? '' : `<div class="ic">${icon('move')}</div>`}
         ${f.figur && !f.bild ? `<img class="d-fig" src="img/bande/${esc(f.figur)}.webp" alt="">` : ''}
@@ -543,7 +543,7 @@
     return `
       ${f.bild ? `<div class="cover" style="background-image:url('${esc(f.bild)}')"></div>` : ''}
       <section class="d-head">
-        <span class="kicker accent">${esc(f.kicker || TYPES[f.typ].label)}</span>
+        <span class="kicker accent">Gratis-Thema · ${esc(TYPES[f.typ].label)}</span>
         <h1>${esc(f.titel)}</h1>
         <div class="meta"><span>${icon('user')} ${esc(f.alter)}</span><span>${icon('flame')} ${n} Tage</span><span>${icon('clock')} ${esc(f.dauer)}</span></div>
       </section>
