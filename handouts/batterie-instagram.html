@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>GlüXKids – Batterie Instagram-Karussell</title>
+<style>
+@font-face{font-family:'Baloo 2';font-weight:400 800;src:url('fonts/Baloo2.woff2') format('woff2');}
+@font-face{font-family:'Nunito';font-weight:200 1000;font-style:normal;src:url('fonts/Nunito.woff2') format('woff2');}
+@font-face{font-family:'Nunito';font-weight:200 1000;font-style:italic;src:url('fonts/Nunito-Italic.woff2') format('woff2');}
+:root{
+  --paper:#F8F2E5; --paper-deep:#F1E7D4; --line:#E6DAC4;
+  --ink:#211E18; --ink-soft:#4A463C; --ink-mute:#847D6E;
+  --yellow:#FBAC05; --yellow-soft:#FDC54A; --orange:#F85C0A; --orange-deep:#E25309;
+  --green:#7FA42F; --green-leaf:#95A83D; --green-deep:#6B8C28; --red:#E2401E;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#ccc;font-family:'Nunito',sans-serif;color:var(--ink);display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center;}
+.slide{width:1080px;height:1350px;background:var(--paper);position:relative;overflow:hidden;padding:110px 96px 100px;display:flex;flex-direction:column;}
+.slide.dark{background:var(--ink);color:var(--paper);}
+.blob{position:absolute;border-radius:50%;}
+.slide>*:not(.blob):not(.brandbar){position:relative;z-index:1;}
+h1,h2,h3,.display{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.02;}
+.tag{align-self:flex-start;background:var(--ink);color:var(--paper);font-weight:800;font-size:24px;letter-spacing:.12em;text-transform:uppercase;padding:12px 26px;border-radius:99px;}
+.dark .tag{background:var(--yellow);color:var(--ink);}
+.brandbar{position:absolute;left:96px;right:96px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-family:'Baloo 2';font-weight:800;font-size:32px;z-index:2;}
+.brandbar span.x{color:var(--orange);}
+.brandbar .num{font-family:'Nunito';font-weight:800;font-size:26px;color:var(--ink-mute);}
+.dark .brandbar .num{color:#9b937f;}
+.swipe{font-family:'Nunito';font-weight:800;font-size:28px;color:var(--orange-deep);}
+
+/* big battery */
+.batt{display:flex;align-items:center;}
+.batt .cells{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;border:12px solid var(--ink);border-radius:40px;padding:16px;background:#fff;}
+.batt .cell{border-radius:18px;border:5px dashed;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;font-weight:800;font-size:26px;}
+.batt .nub{width:34px;height:110px;background:var(--ink);border-radius:0 16px 16px 0;}
+.c1{border-color:var(--red);color:var(--red);background:rgba(226,64,30,.08);}
+.c2{border-color:var(--orange);color:var(--orange-deep);background:rgba(248,92,10,.08);}
+.c3{border-color:var(--yellow);color:#B57B00;background:rgba(251,172,5,.1);}
+.c4{border-color:var(--green-leaf);color:var(--green-deep);background:rgba(149,168,61,.1);}
+.c5{border-color:var(--green);color:var(--green-deep);background:rgba(127,164,47,.14);}
+.filled .c1{background:var(--red);color:#fff;border-style:solid;}
+.filled .c2{background:var(--orange);color:#fff;border-style:solid;}
+
+/* slide 1 */
+.s1 h1{font-size:150px;margin-top:70px;letter-spacing:-.01em;}
+.s1 h1 em{font-style:normal;color:var(--orange);}
+.s1 .sub{font-size:44px;font-weight:700;color:var(--ink-soft);margin-top:36px;line-height:1.3;}
+.s1 .batt{margin-top:auto;margin-bottom:90px;}
+.s1 .batt .cells{height:230px;}
+
+/* slide 2 */
+.s2 .q{font-family:'Baloo 2';font-weight:800;font-size:92px;line-height:1.08;margin-top:auto;}
+.s2 .q b{color:var(--yellow-soft);font-weight:800;}
+.s2 .qm{font-family:'Baloo 2';font-size:300px;line-height:.6;color:var(--orange);height:120px;}
+.s2 .after{font-size:42px;font-weight:700;color:#d9d0bd;margin-top:50px;margin-bottom:auto;line-height:1.35;}
+
+/* slide 3 */
+.s3 h2{font-size:96px;margin-top:60px;}
+.s3 h2 em{font-style:normal;color:var(--orange);}
+.s3 .batt{margin-top:80px;}
+.s3 .batt .cells{height:300px;}
+.s3 .pct{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:14px 62px 0 28px;font-size:24px;font-weight:800;color:var(--ink-mute);text-align:center;}
+.s3 .note{margin-top:auto;margin-bottom:60px;font-size:40px;font-weight:700;color:var(--ink-soft);line-height:1.35;}
+.s3 .note b{color:var(--green-deep);}
+
+/* slide 4 */
+.s4 h2{font-size:84px;margin-top:50px;color:var(--yellow-soft);}
+.s4 .txt{font-size:42px;line-height:1.38;margin-top:40px;color:#e9e1cf;font-weight:600;}
+.s4 .qs{margin-top:auto;margin-bottom:70px;display:flex;flex-direction:column;gap:30px;}
+.qcard{border-radius:40px;padding:40px 46px;display:flex;align-items:center;gap:34px;font-family:'Baloo 2';font-weight:800;font-size:62px;line-height:1.05;}
+.qcard.drain{background:var(--orange);color:#fff;}
+.qcard.charge{background:var(--green);color:#fff;}
+.qcard svg{flex:none;}
+
+/* slide 5 */
+.s5 h2{font-size:96px;margin-top:50px;}
+.s5 h2 em{font-style:normal;color:var(--green-deep);}
+.s5 .chips{margin-top:56px;display:flex;flex-wrap:wrap;gap:18px 16px;}
+.s5 .chip{background:#fff;border:4px solid var(--line);border-radius:99px;padding:18px 32px;font-size:36px;font-weight:800;color:var(--ink-soft);}
+.s5 .chip:nth-child(3n+1){border-color:var(--green);}
+.s5 .chip:nth-child(3n+2){border-color:var(--yellow);}
+.s5 .chip:nth-child(3n){border-color:var(--orange);}
+
+/* slide 6 */
+.s6 .big{font-family:'Baloo 2';font-weight:800;font-size:104px;line-height:1.05;margin-top:auto;}
+.s6 .big em{font-style:normal;color:var(--orange);}
+.s6 .p{font-size:44px;font-weight:700;color:var(--ink-soft);margin-top:40px;line-height:1.35;}
+.s6 .p b{color:var(--green-deep);}
+.s6 .cta{margin-top:auto;margin-bottom:80px;display:flex;gap:22px;flex-wrap:wrap;}
+.s6 .cta span{background:var(--ink);color:var(--paper);border-radius:99px;padding:22px 40px;font-size:36px;font-weight:800;}
+.s6 .cta span.o{background:var(--orange);}
+</style>
+</head>
+<body>
+
+<!-- 1 Hook -->
+<section class="slide s1" id="s1">
+  <div class="blob" style="width:640px;height:640px;background:#FDC54A;opacity:.4;top:-260px;right:-220px;"></div>
+  <span class="tag">Elternimpuls</span>
+  <h1>Wie voll ist <em>dein</em> Akku?</h1>
+  <p class="sub">Ein kleiner Check für Mamas und Papas, die immer für alle da sind.</p>
+  <div class="batt filled">
+    <div class="cells"><div class="cell c1"></div><div class="cell c2"></div><div class="cell c3"></div><div class="cell c4"></div><div class="cell c5"></div></div>
+    <div class="nub"></div>
+  </div>
+  <div class="brandbar"><span>Glü<span class="x">X</span>Kids</span><span class="swipe">Wischen →</span></div>
+</section>
+
+<!-- 2 Kernsatz -->
+<section class="slide dark s2" id="s2">
+  <div class="blob" style="width:520px;height:520px;background:#7FA42F;opacity:.25;bottom:-220px;left:-200px;"></div>
+  <div class="qm">„</div>
+  <p class="q">Nur wenn unsere Batterie aufgeladen ist, haben wir auch <b>genug Energie für unsere Kids.</b></p>
+  <p class="after">Gut für dich zu sorgen ist kein Luxus – es ist die Basis.</p>
+  <div class="brandbar"><span>Glü<span class="x">X</span>Kids</span><span class="num">2 / 6</span></div>
+</section>
+
+<!-- 3 Batterie -->
+<section class="slide s3" id="s3">
+  <span class="tag">Kurz innehalten</span>
+  <h2>Wie ist <em>deine</em> Batterie gerade geladen?</h2>
+  <div class="batt">
+    <div class="cells"><div class="cell c1">leer</div><div class="cell c2">Reserve</div><div class="cell c3">geht so</div><div class="cell c4">gut</div><div class="cell c5">voll</div></div>
+    <div class="nub"></div>
+  </div>
+  <div class="pct"><span>0–20 %</span><span>20–40 %</span><span>40–60 %</span><span>60–80 %</span><span>80–100 %</span></div>
+  <p class="note">Ganz ehrlich, ohne Bewertung. <b>Jeder Stand ist okay</b> – wichtig ist, dass du ihn bemerkst.</p>
+  <div class="brandbar"><span>Glü<span class="x">X</span>Kids</span><span class="num">3 / 6</span></div>
+</section>
+
+<!-- 4 Impuls -->
+<section class="slide dark s4" id="s4">
+  <span class="tag">Dein Impuls</span>
+  <h2>Häng dir deine Batterie sichtbar auf.</h2>
+  <p class="txt">Am Kühlschrank, am Spiegel oder neben der Kaffeemaschine. Und frag dich mehrmals in der Woche:</p>
+  <div class="qs">
+    <div class="qcard drain">
+      <svg width="92" height="92" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16" height="10" rx="2.2" fill="none" stroke="#fff" stroke-width="2"/><rect x="19" y="10" width="2.5" height="4" rx=".8" fill="#fff"/><rect x="5" y="9.5" width="3.2" height="5" rx=".6" fill="#fff"/></svg>
+      Was zieht mir gerade Energie?
+    </div>
+    <div class="qcard charge">
+      <svg width="92" height="92" viewBox="0 0 24 24"><rect x="2.5" y="7" width="16" height="10" rx="2.2" fill="none" stroke="#fff" stroke-width="2"/><rect x="19" y="10" width="2.5" height="4" rx=".8" fill="#fff"/><rect x="5" y="9.5" width="11" height="5" rx=".6" fill="#fff"/></svg>
+      Was gibt mir Energie?
+    </div>
+  </div>
+  <div class="brandbar"><span>Glü<span class="x">X</span>Kids</span><span class="num">4 / 6</span></div>
+</section>
+
+<!-- 5 Ladestationen -->
+<section class="slide s5" id="s5">
+  <div class="blob" style="width:560px;height:560px;background:#7FA42F;opacity:.14;bottom:-240px;right:-200px;"></div>
+  <span class="tag">Schnell aufladen</span>
+  <h2>Mini-Lade­stationen für <em>zwischendurch</em></h2>
+  <div class="chips">
+    <span class="chip">3× tief durchatmen</span>
+    <span class="chip">Fenster auf</span>
+    <span class="chip">ein Glas Wasser</span>
+    <span class="chip">Lieblingslied laut</span>
+    <span class="chip">5 Minuten nichts tun</span>
+    <span class="chip">kurz raus an die Luft</span>
+    <span class="chip">Nachricht an eine Freundin</span>
+    <span class="chip">einmal „Nein“ sagen</span>
+    <span class="chip">eine Umarmung</span>
+    <span class="chip">Tee in Ruhe</span>
+  </div>
+  <div class="brandbar"><span>Glü<span class="x">X</span>Kids</span><span class="num">5 / 6</span></div>
+</section>
+
+<!-- 6 Abschluss -->
+<section class="slide s6" id="s6">
+  <div class="blob" style="width:640px;height:640px;background:#FDC54A;opacity:.4;top:-280px;left:-240px;"></div>
+  <p class="big">Ein leerer Akku ist kein Versagen, sondern ein <em>Signal.</em></p>
+  <p class="p">Und deine Kinder lernen von dir, <b>gut für sich zu sorgen.</b></p>
+  <div class="cta"><span class="o">Speichern</span><span>Mit anderen Eltern teilen</span><span>gluexkids.de</span></div>
+  <div class="brandbar"><span>Glü<span class="x">X</span>Kids</span><span class="num">6 / 6</span></div>
+</section>
+
+</body>
+</html>
