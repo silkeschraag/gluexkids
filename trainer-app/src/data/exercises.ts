@@ -300,7 +300,8 @@ export const ALL_EXERCISES: Exercise[] = [
     id: 'wer-ist-der-boss',
     title: 'Wer ist der Boss?',
     category: 'aufwaermen',
-    ages: ['4-6', '7-9', '10-12'],
+    ages: ['7-9', '10-12'],
+    minAge: 6,
     ratings: { bewegung: 1, konzentration: 3, team: 3, action: 1 },
     duration: 8,
     players: 'ab 6 Kinder',
@@ -336,10 +337,10 @@ export const ALL_EXERCISES: Exercise[] = [
     players: 'ab 6 Kinder',
     intensity: 3,
     difficulty: 1,
-    equipment: ['leibchen'],
-    material: ['Leibchen oder Tuch zum Kennzeichnen der Fänger', 'evtl. Hütchen zum Abgrenzen'],
+    equipment: [],
+    material: ['evtl. Hütchen zum Abgrenzen'],
     goal: 'Ausdauer, Ausweichen, sich gegenseitig helfen',
-    setup: 'Spielfeld abgrenzen. Je nach Gruppengröße gibt es 1 oder 2 Fänger, gut erkennbar mit Leibchen.',
+    setup: 'Spielfeld abgrenzen. Je nach Gruppengröße gibt es 1 oder 2 Fänger.',
     steps: [
       'Auf Startsignal versuchen die Fänger, die anderen Kinder abzuschlagen.',
       'Wer gefangen wurde, steht wie ein „A“: Beine weit auseinander, Arme nach oben über dem Kopf zusammen.',
@@ -370,7 +371,8 @@ export const ALL_EXERCISES: Exercise[] = [
     setup:
       'Alle Kinder stehen an einer Hallenwand, Hugo liegt vor ihnen auf dem Boden. Du stehst an der gegenüberliegenden Wand, Blick zur Wand.',
     steps: [
-      'Während du zur Wand schaust, schleichen die Kinder los, nehmen Hugo mit und geben ihn untereinander weiter.',
+      'Während du zur Wand schaust, schleichen die Kinder los und nehmen Hugo mit.',
+      'Wichtig: Hugo muss jede Runde an ein anderes Kind weitergegeben werden!',
       'Du rufst „Wo ist Hugo?“ – bei „Hugo“ drehst du dich um. Alle bleiben stehen und halten die Hände hinter dem Rücken.',
       'Du rätst, welches Kind Hugo hinter dem Rücken hat.',
       'Die Kinder haben gewonnen, wenn sie Hugo bis zum anderen Hallenende bringen, ohne dass du bemerkst, wer ihn hat.',
@@ -379,6 +381,7 @@ export const ALL_EXERCISES: Exercise[] = [
     harder:
       'Wer sich beim Umdrehen noch bewegt, geht ein Stück zurück; wird Hugo richtig erraten, starten alle wieder an der Wand.',
     tips: [
+      'Darauf achten, dass Hugo wirklich jede Runde den Besitzer wechselt – so müssen alle zusammenarbeiten.',
       'Vorher kurz Zeit zum Absprechen geben: Wer trägt Hugo zuerst, wie wird weitergegeben?',
       'Auch Kinder ohne Hugo sollten die Hände hinter dem Rücken haben und „verdächtig“ schauen.',
     ],
