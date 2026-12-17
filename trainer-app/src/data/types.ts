@@ -43,7 +43,8 @@ export type EquipmentId =
   | 'seil'
   | 'musik'
   | 'decke'
-  | 'zeitung';
+  | 'zeitung'
+  | 'kuscheltier';
 
 export const EQUIPMENT: { id: EquipmentId; label: string; emoji: string }[] = [
   { id: 'ball', label: 'Ball', emoji: '⚽' },
@@ -63,6 +64,7 @@ export const EQUIPMENT: { id: EquipmentId; label: string; emoji: string }[] = [
   { id: 'musik', label: 'Musik', emoji: '🎵' },
   { id: 'decke', label: 'Decke/Plane', emoji: '🧺' },
   { id: 'zeitung', label: 'Zeitungspapier', emoji: '📰' },
+  { id: 'kuscheltier', label: 'Kuscheltier', emoji: '🧸' },
 ];
 
 export type Stars = 1 | 2 | 3;
