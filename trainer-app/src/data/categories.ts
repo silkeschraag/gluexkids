@@ -4,12 +4,12 @@ import type { Category, CategoryId } from './types';
 export const CATEGORIES: Category[] = [
   {
     id: 'aufwaermen',
-    title: 'Aufwärmspiele',
+    title: 'Aufwärm- & Abschlussspiele',
     short: 'Aufwärmen',
     emoji: '🔥',
     color: colors.orange,
     description:
-      'Lauf- und Fangspiele, die Herz, Kreislauf und Muskeln auf Betriebstemperatur bringen – und für gute Laune sorgen.',
+      'Lauf-, Fang- und Kreisspiele für den Start oder den Ausklang – bringen Herz und Muskeln in Schwung und sorgen für gute Laune.',
   },
   {
     id: 'hand-auge',
@@ -98,7 +98,7 @@ export const VISIBLE_CATEGORIES = CATEGORIES.filter((c) => !c.hidden);
 
 /** Gliederung der Startseite. */
 export const CATEGORY_SECTIONS: { title: string; ids: CategoryId[] }[] = [
-  { title: 'Aufwärmen', ids: ['aufwaermen'] },
+  { title: 'Aufwärmen & Abschluss', ids: ['aufwaermen'] },
   { title: 'Koordination', ids: ['hand-auge', 'fuss-auge', 'schnelligkeit', 'gleichgewicht'] },
   { title: 'Kraft & Team', ids: ['kraft', 'team'] },
   { title: 'Entspannung', ids: ['entspannung'] },

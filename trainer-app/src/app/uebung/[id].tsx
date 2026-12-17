@@ -2,10 +2,10 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Button, Card, IntensityDots, Tag } from '../../components/ui';
+import { Button, Card, IntensityDots, RatingTable, Tag } from '../../components/ui';
 import { getCategory } from '../../data/categories';
 import { getExercise } from '../../data/exercises';
-import { DIFFICULTY_LABELS } from '../../data/types';
+import { ageLabel, DIFFICULTY_LABELS } from '../../data/types';
 import { useFavorites } from '../../lib/favorites';
 import { useSession } from '../../lib/session';
 import { formatSeconds, useIntervalTimer } from '../../lib/useIntervalTimer';
@@ -90,7 +90,7 @@ export default function ExerciseScreen() {
 
         <View style={styles.facts}>
           <Tag>⏱ {exercise.duration} Min</Tag>
-          <Tag>👧 {exercise.ages.join(' · ')} Jahre</Tag>
+          <Tag>👧 {exercise.minAge ? `ab ${exercise.minAge} Jahren` : ageLabel(exercise)}</Tag>
           <Tag>👥 {exercise.players}</Tag>
           <Tag>
             {'●'.repeat(exercise.difficulty)}
@@ -110,6 +110,14 @@ export default function ExerciseScreen() {
         />
 
         <ExerciseTimer minutes={exercise.duration} color={category.color} />
+
+        {exercise.ratings && (
+          <Section title="Spiel-Check">
+            <Card>
+              <RatingTable ratings={exercise.ratings} />
+            </Card>
+          </Section>
+        )}
 
         <Section title="Material">
           {exercise.material.length ? (

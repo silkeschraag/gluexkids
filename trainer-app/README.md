@@ -1,12 +1,12 @@
 # PowerUpKids ⚡
 
 **Bewegung, Mindset, Stärke.** Eine Expo-App (iOS, Android, Web) für Trainerinnen und Trainer im Kindertraining,
-mit Aufwärmspielen, Koordinations-, Kraft-, Team- und Entspannungsübungen für Kinder von 4 bis 12 Jahren.
+mit Aufwärm- und Abschlussspielen, Koordinations-, Kraft-, Team- und Entspannungsübungen für Kinder von 4 bis 12 Jahren.
 
 ## Funktionen
 
 - **Übungskatalog** mit 56 Übungen, gegliedert in:
-  - 🔥 Aufwärmen
+  - 🔥 Aufwärm- & Abschlussspiele (mit Spiel-Check ★ für Bewegung, Konzentration, Team, Action, ggf. Kraft und Mindestalter „ab X J.“)
   - Koordination: 🤾 Hand-Auge · ⚽ Fuß-Auge · ⚡ Schnelligkeit & Reaktion · 🤸 Gleichgewicht
   - 💪 Kraft · 🙌 Team
   - 🧘 Entspannung (wird im automatischen Vorschlag als ruhiger Abschluss eingeplant)

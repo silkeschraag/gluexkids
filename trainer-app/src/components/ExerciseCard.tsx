@@ -2,11 +2,11 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getCategory } from '../data/categories';
-import { DIFFICULTY_LABELS, EQUIPMENT, type Exercise } from '../data/types';
+import { ageLabel, DIFFICULTY_LABELS, EQUIPMENT, type Exercise } from '../data/types';
 import { useFavorites } from '../lib/favorites';
 import { useSession } from '../lib/session';
 import { colors, radius, spacing } from '../theme';
-import { Tag } from './ui';
+import { RatingInline, Tag } from './ui';
 
 export function ExerciseCard({ exercise, showCategory }: { exercise: Exercise; showCategory?: boolean }) {
   const category = getCategory(exercise.category);
@@ -45,12 +45,13 @@ export function ExerciseCard({ exercise, showCategory }: { exercise: Exercise; s
         </Text>
         <View style={styles.meta}>
           <Tag>⏱ {exercise.duration} Min</Tag>
-          <Tag>👧 {exercise.ages.join(' · ')} J.</Tag>
+          <Tag>👧 {ageLabel(exercise)}</Tag>
           <Tag>
             {'●'.repeat(exercise.difficulty)}
             {'○'.repeat(3 - exercise.difficulty)} {DIFFICULTY_LABELS[exercise.difficulty]}
           </Tag>
         </View>
+        {exercise.ratings && <RatingInline ratings={exercise.ratings} />}
         <View style={styles.footer}>
           <Text style={styles.equipment} numberOfLines={1}>
             {equipment.length ? equipment.map((item) => `${item.emoji} ${item.label}`).join('  ') : '🚫 Ohne Material'}

@@ -42,7 +42,8 @@ export type EquipmentId =
   | 'sandsaeckchen'
   | 'seil'
   | 'musik'
-  | 'decke';
+  | 'decke'
+  | 'zeitung';
 
 export const EQUIPMENT: { id: EquipmentId; label: string; emoji: string }[] = [
   { id: 'ball', label: 'Ball', emoji: '⚽' },
@@ -61,6 +62,28 @@ export const EQUIPMENT: { id: EquipmentId; label: string; emoji: string }[] = [
   { id: 'seil', label: 'Seil', emoji: '🪢' },
   { id: 'musik', label: 'Musik', emoji: '🎵' },
   { id: 'decke', label: 'Decke/Plane', emoji: '🧺' },
+  { id: 'zeitung', label: 'Zeitungspapier', emoji: '📰' },
+];
+
+export type Stars = 1 | 2 | 3;
+
+/** Spiel-Bewertung (☆–☆☆☆) für Bewegung, Konzentration, Team, Action und ggf. Kraft. */
+export type ExerciseRatings = {
+  bewegung: Stars;
+  konzentration: Stars;
+  team: Stars;
+  action: Stars;
+  kraft?: Stars;
+};
+
+export type RatingKey = keyof ExerciseRatings;
+
+export const RATING_LABELS: { id: RatingKey; label: string; emoji: string }[] = [
+  { id: 'bewegung', label: 'Bewegung', emoji: '🏃' },
+  { id: 'konzentration', label: 'Konzentration', emoji: '🧠' },
+  { id: 'kraft', label: 'Kraft', emoji: '💪' },
+  { id: 'team', label: 'Team', emoji: '🤝' },
+  { id: 'action', label: 'Action', emoji: '💥' },
 ];
 
 export type Category = {
@@ -79,6 +102,10 @@ export type Exercise = {
   title: string;
   category: CategoryId;
   ages: AgeGroup[];
+  /** Mindestalter in Jahren („ab 4 J.“) – wird statt der Altersgruppen angezeigt. */
+  minAge?: number;
+  /** Bewertung in Sternen (1–3) */
+  ratings?: ExerciseRatings;
   /** Dauer in Minuten */
   duration: number;
   /** z. B. "ab 6 Kinder" */
@@ -97,3 +124,16 @@ export type Exercise = {
   harder: string;
   tips: string[];
 };
+
+/** Altersangabe für Anzeige & PDF: „ab 5 J.“ oder „4-6 · 7-9 J.“ */
+export function ageLabel(e: Pick<Exercise, 'ages' | 'minAge'>): string {
+  return e.minAge ? `ab ${e.minAge} J.` : `${e.ages.join(' · ')} J.`;
+}
+
+export function ratingEntries(r: ExerciseRatings): { id: RatingKey; label: string; emoji: string; value: Stars }[] {
+  return RATING_LABELS.filter((l) => r[l.id] !== undefined).map((l) => ({ ...l, value: r[l.id] as Stars }));
+}
+
+export function starString(value: Stars): string {
+  return '★'.repeat(value) + '☆'.repeat(3 - value);
+}

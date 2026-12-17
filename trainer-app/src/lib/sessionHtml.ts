@@ -1,6 +1,6 @@
 import { BRAND } from '../brand';
 import { getCategory } from '../data/categories';
-import { DIFFICULTY_LABELS, type Exercise } from '../data/types';
+import { ageLabel, DIFFICULTY_LABELS, ratingEntries, starString, type Exercise } from '../data/types';
 import { colors } from '../theme';
 import { materialList, PHASE_LABELS, resolveItems, totalDuration } from './plan';
 import type { Session } from './session';
@@ -29,10 +29,17 @@ function exerciseHtml(exercise: Exercise, index: number, phase: string, options:
     </div>
     <div class="facts">
       <span>🎯 ${esc(exercise.goal)}</span>
-      <span>👧 ${esc(exercise.ages.join(' · '))} J.</span>
+      <span>👧 ${esc(ageLabel(exercise))}</span>
       <span>👥 ${esc(exercise.players)}</span>
       <span>📈 ${DIFFICULTY_LABELS[exercise.difficulty]}</span>
     </div>
+    ${
+      exercise.ratings
+        ? `<div class="facts ratings">${ratingEntries(exercise.ratings)
+            .map((r) => `<span>${r.emoji} ${esc(r.label)} <b class="stars">${starString(r.value)}</b></span>`)
+            .join('')}</div>`
+        : ''
+    }
     <p><b>Material:</b> ${material}</p>
     <p><b>Aufbau:</b> ${esc(exercise.setup)}</p>
     <ol>${exercise.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
@@ -100,6 +107,7 @@ export function buildSessionHtml(session: Session, options: PdfOptions) {
   .ex-phase { font-size: 8.5pt; font-weight: 700; color: ${colors.textMuted}; text-transform: uppercase; letter-spacing: 1px; }
   h2 { font-size: 14pt; margin: 0; }
   .ex-time { font-weight: 800; font-size: 12pt; }
+  .stars { color: ${colors.yellow}; letter-spacing: 1px; }
   .facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 9.5pt; color: ${colors.textMuted}; margin-bottom: 4px; }
   p { margin: 4px 0; }
   ol { margin: 4px 0; padding-left: 20px; }
